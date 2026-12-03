@@ -88,14 +88,14 @@ This document registers JOSE and COSE header parameters to permit an issuer to p
 
 Issuers MAY include the `isig` parameter inside the JOSE {{RFC7515}} {{RFC7516}} protected or unprotected header. The value and type of this parameter is implementation-defined. The implementation MAY use a detached JWS in compact serialization, signed over the payload of the JWS or JWE envelope using a symmetric algorithm (e.g. `HS256` {{RFC7518}}), but is not required to do so.
 
-Issuers MUST NOT list the `isig` header parameter within the {{RFC7515}} {{RFC7516}} `crit` header parmeter. 
+Issuers MUST NOT list the `isig` header parameter within the {{RFC7515}} {{RFC7516}} `crit` header parmeter.
 Recipients other than the issuer MUST ignore any `isig` parameter.
 
 ## COSE {#sec-cose}
 
 Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE {{RFC9052}} protected or unprotected header. The value and type of this parameter is implementation-defined. The implementation MAY use a `COSE_Mac0` {{RFC9052}} over the payload of the enclosing COSE structure using a symmetric algorithm (e.g. `HMAC 256/256` {{RFC9053}}), but is not required to do so.
 
-Issuers MUST NOT list the `isig` header parameter within the {{RFC9052}} `crit` header parmeter. 
+Issuers MUST NOT list the `isig` header parameter within the {{RFC9052}} `crit` header parmeter.
 Recipients other than the issuer MUST ignore any `isig` parameter.
 Recipients other than the issuer MUST ignore any `isig` parameter.
 
