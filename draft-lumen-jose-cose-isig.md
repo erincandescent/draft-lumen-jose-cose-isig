@@ -79,12 +79,15 @@ This document registers JOSE and COSE header fields to permit an issuer to perfo
 {::boilerplate bcp14-tagged}
 
 # Header Parameters
+
 ## JOSE {#sec-jose}
+
 Issuers MAY include `isig` parameter inside the JOSE protected or unprotected header. The value and type of this parameter is implementation defined. The implementation MAY use a detached JWS in compact serialization, signed over the body of the enclosing JWS or JWE envelope using a symmetric algorithm (e.g. `HS256`), but is not required to do so.
 
 Recipients other than the issuer MUST ignore any `isig` parameter. 
 
 ## COSE {#sec-cose}
+
 Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE protected or unprotected header. The value and type of this parameter is implementation defined. The implementation MAY use a `COSE_Mac0` over the body of the enclosing COSE structure using a symmetric algorithm (e.g. `HMAC 256/256`), but is not required to do so.
 
 Recipients other than the issuer MUST ignore any `isig` parameter. 
@@ -100,6 +103,7 @@ Implementations may find the general security considerations of {{RFC7515}}, {{R
 
 
 # IANA Considerations {#iana}
+
 ## JSON Web Signature and Encryption Header Parameters
 
 The following entry is added to the IANA "JSON Web Signature and Encryption Header Parameters" registry {{!IANA.jose_web-signature-encryption-header-parameters}}:
@@ -113,6 +117,7 @@ The following entry is added to the IANA "JSON Web Signature and Encryption Head
 - Specification Document(s): {{sec-jose}} of {{&SELF}}
 
 ## COSE Header Parameters
+
 IANA is requested to allocate the COSE header parameter defined in {{tbl-new-cose-hdrs}} in the "COSE Header Parameters" registry {{!IANA.cose_header-parameters}}.
 
 | Name | Label | Value Type | Value Registry | Description | Reference |
