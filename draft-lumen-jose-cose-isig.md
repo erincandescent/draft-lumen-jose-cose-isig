@@ -17,6 +17,7 @@ keyword:
  - PQC
  - Signature
  - MAC
+
 venue:
   group: "Javascript Object Signing and Encryption"
   type: "Working Group"
@@ -26,18 +27,17 @@ venue:
   latest: "https://erincandescent.github.io/raft-lumen-jose-cose-isig/raft-lumen-jose-cose-isig.html"
 
 author:
- -
-    fullname: Erin Shepherd
+ -  fullname: Erin Shepherd
     organization: Independent
     email: erin.shepherd@e43.eu
 
 normative:
-  RFC 7515:
-  RFC 7516:
-  RFC 9052:
+  RFC7515:
+  RFC7516:
+  RFC9052:
 
 informative:
-  RFC 8693:
+  RFC8693:
   OpenID.Core:
   target: https://openid.net/specs/openid-connect-core-1_0.html
   title: "OpenID Connect Core 1.0 incorporating errata set 2"
@@ -49,6 +49,8 @@ informative:
     - name: Breno de Medeiros
     - name: Chuck Mortimore
 
+entity:
+  SELF: "RFCthis"
 
 --- abstract
 
@@ -60,7 +62,7 @@ This document registers JOSE and COSE header parameters that may be used by the 
 
 Signed messages are typically created with a specific audience in mind. For example, {{OpenID.Core}} ID Tokens are issued for consumption by the requesting client. 
 Quite often, there is an implicit associated secondary audience: the issuer themselves. 
-For example, {{RFC 8693}} provides a mechanism by which a client could exchange an ID token for some other type of token (such as an access token for a specific resource).
+For example, {{RFC8693}} provides a mechanism by which a client could exchange an ID token for some other type of token (such as an access token for a specific resource).
 
 The method used for protecting the token between the issuer and client may not always be sufficient for the issuer.
 {{OpenID.Core}} allows clients to request that tokens be protected with a pre-shared symmetric key, or returned as an unsigned JWT from the token endpoint. 
@@ -94,7 +96,7 @@ Implementations MUST NOT use weak algorithms such as HMAC-SHA1.
 Implementations MUST ensure that any fields they rely upon to make security decisions are covered by whichever implementation-defined validation mechanism they choose. 
 In particular, implementations using the methods suggested by this specification MUST NOT rely on information from the JOSE & COSE unprotected _and_ protected headers of the object to which the self signature has been added, as these mechanisms do not validate those fields.
 
-Implementations may find the general security considerations of {{RFC 7515}}, {{RFC 7516}} and {{RFC 9052}} to be informative. 
+Implementations may find the general security considerations of {{RFC7515}}, {{RFC7516}} and {{RFC9052}} to be informative. 
 
 
 # IANA Considerations {#iana}
