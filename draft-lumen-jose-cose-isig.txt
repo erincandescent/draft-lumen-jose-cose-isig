@@ -14,8 +14,9 @@ Expires: 6 June 2027
 Abstract
 
    This document registers JOSE and COSE header parameters that may be
-   used by the producer of a JOSE or COSE signed, MACed or encrypted
-   message (typically but not exclusively a JWT or CWT) to facilitate
+   used by the issuer of a JOSE or COSE signed, MACed or encrypted
+   message (typically but not exclusively a JSON Web Token (JWT,
+   [RFC7519]) or CBOR Web Token (CWT, [RFC8392])) to facilitate
    validation of said tokens by the producer, independently of any
    method used for validation by any intended recipient(s).
 
@@ -75,9 +76,9 @@ Table of Contents
      3.2.  COSE
    4.  Security Considerations
    5.  IANA Considerations
-     5.1.  JSON Web Signature and Encryption Header Parameters
+     5.1.  JSON Web Signature and Encryption Header Parameter
        5.1.1.  isig
-     5.2.  COSE Header Parameters
+     5.2.  COSE Header Parameter
    6.  References
      6.1.  Normative References
      6.2.  Informative References
@@ -88,10 +89,10 @@ Table of Contents
    Signed messages are typically created with a specific audience in
    mind.  For example, [OpenID.Core] ID Tokens are issued for
    consumption by the requesting client.  Quite often, there is an
-   implicit associated secondary audience: the issuer themselves.  For
-   example, [RFC8693] provides a mechanism by which a client could
-   exchange an ID token for some other type of token (such as an access
-   token for a specific resource).
+   implicit secondary audience: the issuer themselves.  For example,
+   [RFC8693] provides a mechanism by which a client can exchange an ID
+   token for some other type of token (such as an access token for a
+   specific resource).
 
    The method used for protecting the token between the issuer and
    client may not always be sufficient for the issuer.  [OpenID.Core]
@@ -102,12 +103,12 @@ Table of Contents
    token's validity.
 
    Even when asymmetric cryptography is used, the issuer may still wish
-   to validate tokens by means other than the JWS or CWS signature.  For
-   example, an issuer may issue ECDSA or RSA signed tokens for use by
-   legacy clients, but not wish to accept such tokens itself.
+   to validate tokens by means other than the JWS or COSE signature.
+   For example, an issuer may issue ECDSA- or RSA-signed tokens for use
+   by legacy clients, but not wish to accept such tokens itself.
 
-   This document registers JOSE and COSE header fields to permit an
-   issuer to perform self validation in an implementation-defined
+   This document registers JOSE and COSE header parameters to permit an
+   issuer to perform self-validation in an implementation-defined
    manner.
 
 2.  Conventions and Definitions
@@ -122,48 +123,53 @@ Table of Contents
 
 3.1.  JOSE
 
-   Issuers MAY include isig parameter inside the JOSE protected or
-   unprotected header.  The value and type of this parameter is
-   implementation defined.  The implementation MAY use a detached JWS in
-   compact serialization, signed over the body of the enclosing JWS or
-   JWE envelope using a symmetric algorithm (e.g. HS256), but is not
-   required to do so.
+   Issuers MAY include the isig parameter inside the JOSE [RFC7515]
+   [RFC7516] protected or unprotected header.  The value and type of
+   this parameter is implementation-defined.  The implementation MAY use
+   a detached JWS in compact serialization, signed over the payload of
+   the JWS or JWE envelope using a symmetric algorithm (e.g. HS256
+   [RFC7518]), but is not required to do so.
 
-   Recipients other than the issuer MUST ignore any isig parameter.
+   Issuers MUST NOT list the isig header parameter within the [RFC7515]
+   [RFC7516] crit header parmeter.  Recipients other than the issuer
+   MUST ignore any isig parameter.
 
 3.2.  COSE
 
    Issuers MAY include the isig parameter (label TBD) inside the COSE
-   protected or unprotected header.  The value and type of this
-   parameter is implementation defined.  The implementation MAY use a
-   COSE_Mac0 over the body of the enclosing COSE structure using a
-   symmetric algorithm (e.g. HMAC 256/256), but is not required to do
-   so.
+   [RFC9052] protected or unprotected header.  The value and type of
+   this parameter is implementation-defined.  The implementation MAY use
+   a COSE_Mac0 [RFC9052] over the payload of the enclosing COSE
+   structure using a symmetric algorithm (e.g. HMAC 256/256 [RFC9053]),
+   but is not required to do so.
 
-   Recipients other than the issuer MUST ignore any isig parameter.
+   Issuers MUST NOT list the isig header parameter within the [RFC9052]
+   crit header parmeter.  Recipients other than the issuer MUST ignore
+   any isig parameter.  Recipients other than the issuer MUST ignore any
+   isig parameter.
 
 4.  Security Considerations
 
-   Issuers using this specification MUST ensure that the mechanism used
-   meets their security goals.  Implementations MUST NOT use weak
-   algorithms such as HMAC-SHA1.  Implementations MUST ensure that any
-   fields they rely upon to make security decisions are covered by
-   whichever implementation-defined validation mechanism they choose.
-   In particular, implementations using the methods suggested by this
-   specification MUST NOT rely on information from the JOSE & COSE
-   unprotected _and_ protected headers of the object to which the self
-   signature has been added, as these mechanisms do not validate those
-   fields.
+   Implementations making use of symmetric algorithms for self-signature
+   validation MUST ensure that those keys are adequately protected.
 
-   Implementations may find the general security considerations of
+   Implementations MUST ensure that any fields they rely upon to make
+   security decisions are covered by whichever implementation-defined
+   validation mechanism they choose; in particular, the methods
+   suggested by this specification do not offer protection of
+   information contained within the unprotected _or_ protected headers
+   of the JOSE or COSE object to which the self signature has been
+   added.
+
+   Implementors might find the general security considerations of
    [RFC7515], [RFC7516] and [RFC9052] to be informative.
 
 5.  IANA Considerations
 
-5.1.  JSON Web Signature and Encryption Header Parameters
+5.1.  JSON Web Signature and Encryption Header Parameter
 
-   The following entry is added to the IANA "JSON Web Signature and
-   Encryption Header Parameters" registry
+   IANA is requested to add the following entry to the "JSON Web
+   Signature and Encryption Header Parameters" registry
    [IANA.jose_web-signature-encryption-header-parameters]:
 
 5.1.1.  isig
@@ -179,7 +185,7 @@ Table of Contents
 
    *  Specification Document(s): Section 3.1 of RFCthis
 
-5.2.  COSE Header Parameters
+5.2.  COSE Header Parameter
 
    IANA is requested to allocate the COSE header parameter defined in
    Table 1 in the "COSE Header Parameters" registry
@@ -193,7 +199,7 @@ Table of Contents
    |      |       |            |          | Signature   | Section 3.2 |
    +------+-------+------------+----------+-------------+-------------+
 
-                   Table 1: New COSE Header Parameters
+                    Table 1: New COSE Header Parameter
 
 6.  References
 
@@ -237,10 +243,26 @@ Table of Contents
               errata set 2", 15 December 2023,
               <https://openid.net/specs/openid-connect-core-1_0.html>.
 
+   [RFC7518]  Jones, M., "JSON Web Algorithms (JWA)", RFC 7518,
+              DOI 10.17487/RFC7518, May 2015,
+              <https://www.rfc-editor.org/rfc/rfc7518>.
+
+   [RFC7519]  Jones, M., Bradley, J., and N. Sakimura, "JSON Web Token
+              (JWT)", RFC 7519, DOI 10.17487/RFC7519, May 2015,
+              <https://www.rfc-editor.org/rfc/rfc7519>.
+
+   [RFC8392]  Jones, M., Wahlstroem, E., Erdtman, S., and H. Tschofenig,
+              "CBOR Web Token (CWT)", RFC 8392, DOI 10.17487/RFC8392,
+              May 2018, <https://www.rfc-editor.org/rfc/rfc8392>.
+
    [RFC8693]  Jones, M., Nadalin, A., Campbell, B., Ed., Bradley, J.,
               and C. Mortimore, "OAuth 2.0 Token Exchange", RFC 8693,
               DOI 10.17487/RFC8693, January 2020,
               <https://www.rfc-editor.org/rfc/rfc8693>.
+
+   [RFC9053]  Schaad, J., "CBOR Object Signing and Encryption (COSE):
+              Initial Algorithms", RFC 9053, DOI 10.17487/RFC9053,
+              August 2022, <https://www.rfc-editor.org/rfc/rfc9053>.
 
 Author's Address
 
