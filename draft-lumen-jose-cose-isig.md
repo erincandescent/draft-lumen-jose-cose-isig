@@ -58,7 +58,7 @@ entity:
 
 --- abstract
 
-This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said tokens by the issuer, independently of any method used for validation by any intended recipient(s).
+This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said messages by the issuer, independently of any method used for validation by any intended recipient(s).
 
 --- middle
 
@@ -73,30 +73,30 @@ The method used for protecting the token between the issuer and client may not a
 In both of these cases, validation of the token's enclosing JWS does not provide the issuer with any assurance of the token's validity.
 
 Even when asymmetric cryptography is used, the issuer may still wish to validate tokens by means other than the JWS or COSE signature.
-For example, an issuer may issue ECDSA- or RSA-signed tokens for use by legacy clients, but not wish to accept such tokens itself.
+For example, an issuer may issue ECDSA- or RSA-signed tokens for use by legacy clients, but not wish to accept such messages itself.
 
-This document registers JOSE and COSE header parameters to permit an issuer to perform self-validation in an implementation-defined manner.
+This document registers JOSE and COSE header parameters to permit an issuer to perform self validation in an implementation-defined manner.
 
 
 # Conventions and Definitions
 
 {::boilerplate bcp14-tagged}
 
-Throughout this specification, term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} protected object.
+Throughout this specification, term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} protected object, in line with usage in JWT {{RFC7519}} and CWT {{8392}}.
 The term recipient is used to refer to any other party.
 
 # Header Parameters
 
 ## JOSE {#sec-jose}
 
-Issuers MAY include the `isig` parameter inside the JOSE protected or unprotected header ({{RFC7515}} {{RFC7516}}). The value and type of this parameter are implementation-defined. The issuer MAY use a detached JWS in compact serialization, signed over the payload of the JWS or JWE envelope using a symmetric algorithm (e.g, `HS256` {{RFC7518}}), but is not required to do so.
+Issuers MAY include the `isig` parameter inside the JOSE protected or unprotected header ({{RFC7515}} {{RFC7516}}). The value and type of this parameter are implementation-defined. The issuer MAY use a detached JWS in compact serialization, computed over the payload of the JWS or plaintext of the JWE envelope using a symmetric algorithm (e.g., `HS256` {{RFC7518}}), but is not required to do so.
 
 Issuers MUST NOT list the `isig` header parameter within the `crit` header parameter ({{RFC7515}} {{RFC7516}}).
 Recipients other than the issuer MUST ignore any `isig` parameter.
 
 ## COSE {#sec-cose}
 
-Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE {{RFC9052}} protected or unprotected header. The value and type of this parameter iares implementation-defined. The issuer MAY use a `COSE_Mac0` {{RFC9052}} over the payload of the enclosing COSE structure using a symmetric algorithm (e.g, `HMAC 256/256` {{RFC9053}}), but is not required to do so.
+Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE protected or unprotected header ({{RFC9052}}). The value and type of this parameter are implementation-defined. The issuer MAY use a `COSE_Mac0` {{RFC9052}} over the payload of the enclosing COSE structure using a symmetric algorithm (e.g., `HMAC 256/256` {{RFC9053}}), but is not required to do so.
 
 Issuers MUST NOT list the `isig` header parameter within the {{RFC9052}} `crit` header parameter.
 Recipients other than the issuer MUST ignore any `isig` parameter.
