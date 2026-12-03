@@ -3,7 +3,7 @@ title: "Issuer Self Signatures for JOSE and COSE"
 abbrev: "JOSE/COSE Issuer Self Signatures"
 category: info
 
-docname: draft-lumen-jose-cose-isig-01
+docname: draft-lumen-jose-cose-isig-latest
 submissiontype: independent
 # number:
 date: 2026-12-03
