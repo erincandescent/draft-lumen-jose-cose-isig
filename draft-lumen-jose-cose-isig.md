@@ -38,7 +38,6 @@ normative:
 
 informative:
   RFC8693:
-  IANA.JOSE:
   OpenID.Core:
     target: https://openid.net/specs/openid-connect-core-1_0.html
     title: "OpenID Connect Core 1.0 incorporating errata set 2"
@@ -103,7 +102,7 @@ Implementations may find the general security considerations of {{RFC7515}}, {{R
 # IANA Considerations {#iana}
 ## JSON Web Signature and Encryption Header Parameters
 
-The following entry is added to the IANA "JSON Web Signature and Encryption Header Parameters" registry {{IANA.JOSE}}:
+The following entry is added to the IANA "JSON Web Signature and Encryption Header Parameters" registry {{!IANA.jose_web-signature-encryption-header-parameters}}:
 
 ### isig
 
