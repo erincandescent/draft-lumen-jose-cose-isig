@@ -1222,8 +1222,8 @@ For example, an issuer may issue ECDSA- or RSA-signed tokens for use by legacy c
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">Throughout this specification, term issuer is used to refer to the party producing a JWS <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>, JWE <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> or COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> protected object, in line with usage in JWT <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> and CWT <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.
-The term recipient is used to refer to any other party.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-2">Throughout this specification, the term issuer is used to refer to the party producing a JWS <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>, JWE <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> or COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> object, in line with usage in JWT <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> and CWT <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.
+The term recipient is used to refer to any party in recipt of the object other than the issuer.<a href="#section-2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="header-parameters">
@@ -1246,8 +1246,8 @@ Recipients other than the issuer <span class="bcp14">MUST</span> ignore any <cod
         <h3 id="name-cose">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-cose" class="section-name selfRef">COSE</a>
         </h3>
-<p id="section-3.2-1">Issuers <span class="bcp14">MAY</span> include the <code>isig</code> parameter (label <code>TBD</code>) inside the COSE protected or unprotected header (<span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>). The value and type of this parameter are implementation-defined. The issuer <span class="bcp14">MAY</span> use a <code>COSE_Mac0</code> <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> over the payload of the enclosing COSE structure using a symmetric algorithm (e.g., <code>HMAC 256/256</code> <span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>), but is not required to do so.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2-2">Issuers <span class="bcp14">MUST NOT</span> list the <code>isig</code> header parameter within the <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> <code>crit</code> header parameter.
+<p id="section-3.2-1">Issuers <span class="bcp14">MAY</span> include the <code>isig</code> parameter (label <code>TBD</code>) inside the COSE protected or unprotected header (<span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>). The value and type of this parameter are implementation-defined. The issuer <span class="bcp14">MAY</span> use a <code>COSE_Mac0</code> <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> over the payload or plaintext of the enclosing COSE structure using a symmetric algorithm (e.g., <code>HMAC 256/256</code> <span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>), but is not required to do so.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">Issuers <span class="bcp14">MUST NOT</span> list the <code>isig</code> header parameter within the <code>crit</code> header parameter (<span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>).
 Recipients other than the issuer <span class="bcp14">MUST</span> ignore any <code>isig</code> parameter.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
