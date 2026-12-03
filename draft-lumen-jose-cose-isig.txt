@@ -9,7 +9,7 @@ Expires: 6 June 2027
 
 
                 Issuer Self Signatures for JOSE and COSE
-                     draft-lumen-jose-cose-isig-01
+                   draft-lumen-jose-cose-isig-latest
 
 Abstract
 
@@ -24,7 +24,7 @@ About This Document
    This note is to be removed before publishing as an RFC.
 
    The latest revision of this draft can be found at
-   https://erincandescent.github.io/raft-lumen-jose-cose-isig/raft-
+   https://erincandescent.github.io/draft-lumen-jose-cose-isig/draft-
    lumen-jose-cose-isig.html.  Status information for this document may
    be found at https://datatracker.ietf.org/doc/draft-lumen-jose-cose-
    isig/.

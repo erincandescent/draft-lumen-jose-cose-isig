@@ -15,7 +15,7 @@
 <meta content="PQC" name="keyword">
 <meta content="Signature" name="keyword">
 <meta content="MAC" name="keyword">
-<meta content="draft-lumen-jose-cose-isig-01" name="ietf.draft">
+<meta content="draft-lumen-jose-cose-isig-latest" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
@@ -1059,7 +1059,7 @@ svg {
 <dt class="label-workgroup">Workgroup:</dt>
 <dd class="workgroup">Javascript Object Signing and Encryption</dd>
 <dt class="label-internet-draft">Internet-Draft:</dt>
-<dd class="internet-draft">draft-lumen-jose-cose-isig-01</dd>
+<dd class="internet-draft">draft-lumen-jose-cose-isig-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
 <time datetime="2026-12-03" class="published">3 December 2026</time>
@@ -1088,7 +1088,7 @@ svg {
       </h2>
 <p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
 <p id="section-note.1-2">
-        The latest revision of this draft can be found at <span><a href="https://erincandescent.github.io/raft-lumen-jose-cose-isig/raft-lumen-jose-cose-isig.html">https://erincandescent.github.io/raft-lumen-jose-cose-isig/raft-lumen-jose-cose-isig.html</a></span>.
+        The latest revision of this draft can be found at <span><a href="https://erincandescent.github.io/draft-lumen-jose-cose-isig/draft-lumen-jose-cose-isig.html">https://erincandescent.github.io/draft-lumen-jose-cose-isig/draft-lumen-jose-cose-isig.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-lumen-jose-cose-isig/">https://datatracker.ietf.org/doc/draft-lumen-jose-cose-isig/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
 <p id="section-note.1-3">
         Discussion of this document takes place on the
@@ -1202,13 +1202,13 @@ svg {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">Signed messages are typically created with a specific audience in mind. For example, <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> ID Tokens are issued for consumption by the requesting client. 
-Quite often, there is an implicit associated secondary audience: the issuer themselves. 
+<p id="section-1-1">Signed messages are typically created with a specific audience in mind. For example, <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> ID Tokens are issued for consumption by the requesting client.
+Quite often, there is an implicit associated secondary audience: the issuer themselves.
 For example, <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span> provides a mechanism by which a client could exchange an ID token for some other type of token (such as an access token for a specific resource).<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">The method used for protecting the token between the issuer and client may not always be sufficient for the issuer.
-<span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> allows clients to request that tokens be protected with a pre-shared symmetric key, or returned as an unsigned JWT from the token endpoint. 
+<span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> allows clients to request that tokens be protected with a pre-shared symmetric key, or returned as an unsigned JWT from the token endpoint.
 In both of these cases, validation of the token's enclosing JWS does not provide the issuer with any assurance of the token's validity.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">Even when asymmetric cryptography is used, the issuer may still wish to validate tokens by means other than the JWS or CWS signature. 
+<p id="section-1-3">Even when asymmetric cryptography is used, the issuer may still wish to validate tokens by means other than the JWS or CWS signature.
 For example, an issuer may issue ECDSA or RSA signed tokens for use by legacy clients, but not wish to accept such tokens itself.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">This document registers JOSE and COSE header fields to permit an issuer to perform self validation in an implementation-defined manner.<a href="#section-1-4" class="pilcrow">¶</a></p>
 </section>
@@ -1254,9 +1254,9 @@ appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶<
       <h2 id="name-security-considerations">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-4-1">Issuers using this specification <span class="bcp14">MUST</span> ensure that the mechanism used meets their security goals. 
-Implementations <span class="bcp14">MUST NOT</span> use weak algorithms such as HMAC-SHA1. 
-Implementations <span class="bcp14">MUST</span> ensure that any fields they rely upon to make security decisions are covered by whichever implementation-defined validation mechanism they choose. 
+<p id="section-4-1">Issuers using this specification <span class="bcp14">MUST</span> ensure that the mechanism used meets their security goals.
+Implementations <span class="bcp14">MUST NOT</span> use weak algorithms such as HMAC-SHA1.
+Implementations <span class="bcp14">MUST</span> ensure that any fields they rely upon to make security decisions are covered by whichever implementation-defined validation mechanism they choose.
 In particular, implementations using the methods suggested by this specification <span class="bcp14">MUST NOT</span> rely on information from the JOSE &amp; COSE unprotected <em>and</em> protected headers of the object to which the self signature has been added, as these mechanisms do not validate those fields.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">Implementations may find the general security considerations of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>, <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> and <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> to be informative.<a href="#section-4-2" class="pilcrow">¶</a></p>
 </section>
