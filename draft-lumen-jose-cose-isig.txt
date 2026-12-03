@@ -15,10 +15,10 @@ Abstract
 
    This document registers JOSE and COSE header parameters that may be
    used by the issuer of a JOSE or COSE signed, MACed or encrypted
-   message (typically but not exclusively a JSON Web Token (JWT,
-   [RFC7519]) or CBOR Web Token (CWT, [RFC8392])) to facilitate
-   validation of said tokens by the producer, independently of any
-   method used for validation by any intended recipient(s).
+   message (typically but not exclusively a JSON Web Token (JWT) or CBOR
+   Web Token (CWT)) to facilitate validation of said tokens by the
+   issuer, independently of any method used for validation by any
+   intended recipient(s).
 
 About This Document
 
@@ -87,12 +87,12 @@ Table of Contents
 1.  Introduction
 
    Signed messages are typically created with a specific audience in
-   mind.  For example, [OpenID.Core] ID Tokens are issued for
-   consumption by the requesting client.  Quite often, there is an
-   implicit secondary audience: the issuer themselves.  For example,
-   [RFC8693] provides a mechanism by which a client can exchange an ID
-   token for some other type of token (such as an access token for a
-   specific resource).
+   mind.  For example, [OpenID.Core] ID Tokens are JWTs [RFC7519] issued
+   for consumption by the requesting client.  Quite often, there is an
+   implicit secondary audience: the issuer itself.  Consider [RFC8693],
+   which provides a mechanism by which a client can exchange an ID token
+   for some other type of token (such as an access token for a specific
+   resource).
 
    The method used for protecting the token between the issuer and
    client may not always be sufficient for the issuer.  [OpenID.Core]
@@ -119,38 +119,42 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
+   Throughout this specification, term issuer is used to refer to the
+   party producing a JWS [RFC7515], JWE [RFC7516] or COSE [RFC9052]
+   protected object.  The term recipient is used to refer to any other
+   party.
+
 3.  Header Parameters
 
 3.1.  JOSE
 
-   Issuers MAY include the isig parameter inside the JOSE [RFC7515]
-   [RFC7516] protected or unprotected header.  The value and type of
-   this parameter is implementation-defined.  The implementation MAY use
-   a detached JWS in compact serialization, signed over the payload of
-   the JWS or JWE envelope using a symmetric algorithm (e.g. HS256
-   [RFC7518]), but is not required to do so.
+   Issuers MAY include the isig parameter inside the JOSE protected or
+   unprotected header ([RFC7515] [RFC7516]).  The value and type of this
+   parameter are implementation-defined.  The issuer MAY use a detached
+   JWS in compact serialization, signed over the payload of the JWS or
+   JWE envelope using a symmetric algorithm (e.g, HS256 [RFC7518]), but
+   is not required to do so.
 
-   Issuers MUST NOT list the isig header parameter within the [RFC7515]
-   [RFC7516] crit header parmeter.  Recipients other than the issuer
-   MUST ignore any isig parameter.
+   Issuers MUST NOT list the isig header parameter within the crit
+   header parameter ([RFC7515] [RFC7516]).  Recipients other than the
+   issuer MUST ignore any isig parameter.
 
 3.2.  COSE
 
    Issuers MAY include the isig parameter (label TBD) inside the COSE
    [RFC9052] protected or unprotected header.  The value and type of
-   this parameter is implementation-defined.  The implementation MAY use
-   a COSE_Mac0 [RFC9052] over the payload of the enclosing COSE
-   structure using a symmetric algorithm (e.g. HMAC 256/256 [RFC9053]),
-   but is not required to do so.
+   this parameter iares implementation-defined.  The issuer MAY use a
+   COSE_Mac0 [RFC9052] over the payload of the enclosing COSE structure
+   using a symmetric algorithm (e.g, HMAC 256/256 [RFC9053]), but is not
+   required to do so.
 
    Issuers MUST NOT list the isig header parameter within the [RFC9052]
-   crit header parmeter.  Recipients other than the issuer MUST ignore
-   any isig parameter.  Recipients other than the issuer MUST ignore any
-   isig parameter.
+   crit header parameter.  Recipients other than the issuer MUST ignore
+   any isig parameter.
 
 4.  Security Considerations
 
-   Implementations making use of symmetric algorithms for self-signature
+   Implementations making use of symmetric algorithms for self signature
    validation MUST ensure that those keys are adequately protected.
 
    Implementations MUST ensure that any fields they rely upon to make
@@ -165,6 +169,9 @@ Table of Contents
    [RFC7515], [RFC7516] and [RFC9052] to be informative.
 
 5.  IANA Considerations
+
+   RFC Editor: please replace RFCthis throughout this document with the
+   RFC number assigned to this document, and remove this note.
 
 5.1.  JSON Web Signature and Encryption Header Parameter
 
@@ -191,15 +198,15 @@ Table of Contents
    Table 1 in the "COSE Header Parameters" registry
    [IANA.cose_header-parameters].
 
-   +======+=======+============+==========+=============+=============+
-   | Name | Label | Value Type | Value    | Description | Reference   |
-   |      |       |            | Registry |             |             |
-   +======+=======+============+==========+=============+=============+
-   | isig | TBD   | any        | -        | Issuer Self | RFCthis,    |
-   |      |       |            |          | Signature   | Section 3.2 |
-   +------+-------+------------+----------+-------------+-------------+
+   +======+========+============+==========+=============+=============+
+   | Name | Label  | Value      | Value    | Description | Reference   |
+   |      |        | Type       | Registry |             |             |
+   +======+========+============+==========+=============+=============+
+   | isig | TBD by | any        | -        | Issuer Self | RFCthis,    |
+   |      | IANA   |            |          | Signature   | Section 3.2 |
+   +------+--------+------------+----------+-------------+-------------+
 
-                    Table 1: New COSE Header Parameter
+                     Table 1: New COSE Header Parameter
 
 6.  References
 
