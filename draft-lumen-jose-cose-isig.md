@@ -66,7 +66,7 @@ This document registers JOSE and COSE header parameters that may be used by the 
 
 Signed messages are typically created with a specific audience in mind. For example, {{OpenID.Core}} ID Tokens are JWTs {{RFC7519}} issued for consumption by the requesting client.
 Quite often, there is an implicit secondary audience: the issuer itself.
-Consider {{RFC8693}}, which provides a mechanism by which a client can exchange an ID token for some other type of token (such as an access token for a specific resource).
+Consider {{RFC8693}}, which provides a mechanism by which a client can exchange an ID Token for some other type of token (such as an access token for a specific resource).
 
 The method used for protecting the token between the issuer and client may not always be sufficient for the issuer.
 {{OpenID.Core}} allows clients to request that tokens be protected with a pre-shared symmetric key, or returned as an unsigned JWT from the token endpoint.
