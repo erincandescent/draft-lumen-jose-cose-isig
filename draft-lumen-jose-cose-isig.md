@@ -82,8 +82,8 @@ This document registers JOSE and COSE header parameters to permit an issuer to p
 
 {::boilerplate bcp14-tagged}
 
-Throughout this specification, term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} protected object, in line with usage in JWT {{RFC7519}} and CWT {{RFC8392}}.
-The term recipient is used to refer to any other party.
+Throughout this specification, the term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} object, in line with usage in JWT {{RFC7519}} and CWT {{RFC8392}}.
+The term recipient is used to refer to any party in recipt of the object other than the issuer.
 
 # Header Parameters
 
@@ -96,9 +96,9 @@ Recipients other than the issuer MUST ignore any `isig` parameter.
 
 ## COSE {#sec-cose}
 
-Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE protected or unprotected header ({{RFC9052}}). The value and type of this parameter are implementation-defined. The issuer MAY use a `COSE_Mac0` {{RFC9052}} over the payload of the enclosing COSE structure using a symmetric algorithm (e.g., `HMAC 256/256` {{RFC9053}}), but is not required to do so.
+Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE protected or unprotected header ({{RFC9052}}). The value and type of this parameter are implementation-defined. The issuer MAY use a `COSE_Mac0` {{RFC9052}} over the payload or plaintext of the enclosing COSE structure using a symmetric algorithm (e.g., `HMAC 256/256` {{RFC9053}}), but is not required to do so.
 
-Issuers MUST NOT list the `isig` header parameter within the {{RFC9052}} `crit` header parameter.
+Issuers MUST NOT list the `isig` header parameter within the `crit` header parameter ({{RFC9052}}).
 Recipients other than the issuer MUST ignore any `isig` parameter.
 
 # Security Considerations {#security}
