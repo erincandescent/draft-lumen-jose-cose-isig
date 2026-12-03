@@ -38,16 +38,17 @@ normative:
 
 informative:
   RFC8693:
+  IANA.JOSE:
   OpenID.Core:
-  target: https://openid.net/specs/openid-connect-core-1_0.html
-  title: "OpenID Connect Core 1.0 incorporating errata set 2"
-  date: 2023-12-15
-  author:
-    - name: Nat Sakimura
-    - name: John Bradley
-    - name: Michael B. Jones
-    - name: Breno de Medeiros
-    - name: Chuck Mortimore
+    target: https://openid.net/specs/openid-connect-core-1_0.html
+    title: "OpenID Connect Core 1.0 incorporating errata set 2"
+    date: 2023-12-15
+    author:
+      - name: Nat Sakimura
+      - name: John Bradley
+      - name: Michael B. Jones
+      - name: Breno de Medeiros
+      - name: Chuck Mortimore
 
 entity:
   SELF: "RFCthis"
