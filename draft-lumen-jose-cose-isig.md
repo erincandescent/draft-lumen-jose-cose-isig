@@ -58,15 +58,15 @@ entity:
 
 --- abstract
 
-This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT, {{RFC7519}}) or CBOR Web Token (CWT, {{RFC8392}})) to facilitate validation of said tokens by the producer, independently of any method used for validation by any intended recipient(s).
+This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said tokens by the issuer, independently of any method used for validation by any intended recipient(s).
 
 --- middle
 
 # Introduction {#intro}
 
-Signed messages are typically created with a specific audience in mind. For example, {{OpenID.Core}} ID Tokens are issued for consumption by the requesting client.
-Quite often, there is an implicit secondary audience: the issuer themselves.
-For example, {{RFC8693}} provides a mechanism by which a client can exchange an ID token for some other type of token (such as an access token for a specific resource).
+Signed messages are typically created with a specific audience in mind. For example, {{OpenID.Core}} ID Tokens are JWTs {{RFC7519}} issued for consumption by the requesting client.
+Quite often, there is an implicit secondary audience: the issuer itself.
+Consider {{RFC8693}}, which provides a mechanism by which a client can exchange an ID token for some other type of token (such as an access token for a specific resource).
 
 The method used for protecting the token between the issuer and client may not always be sufficient for the issuer.
 {{OpenID.Core}} allows clients to request that tokens be protected with a pre-shared symmetric key, or returned as an unsigned JWT from the token endpoint.
@@ -82,31 +82,35 @@ This document registers JOSE and COSE header parameters to permit an issuer to p
 
 {::boilerplate bcp14-tagged}
 
+Throughout this specification, term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} protected object.
+The term recipient is used to refer to any other party.
+
 # Header Parameters
 
 ## JOSE {#sec-jose}
 
-Issuers MAY include the `isig` parameter inside the JOSE {{RFC7515}} {{RFC7516}} protected or unprotected header. The value and type of this parameter is implementation-defined. The implementation MAY use a detached JWS in compact serialization, signed over the payload of the JWS or JWE envelope using a symmetric algorithm (e.g. `HS256` {{RFC7518}}), but is not required to do so.
+Issuers MAY include the `isig` parameter inside the JOSE protected or unprotected header ({{RFC7515}} {{RFC7516}}). The value and type of this parameter are implementation-defined. The issuer MAY use a detached JWS in compact serialization, signed over the payload of the JWS or JWE envelope using a symmetric algorithm (e.g, `HS256` {{RFC7518}}), but is not required to do so.
 
-Issuers MUST NOT list the `isig` header parameter within the {{RFC7515}} {{RFC7516}} `crit` header parmeter.
+Issuers MUST NOT list the `isig` header parameter within the `crit` header parameter ({{RFC7515}} {{RFC7516}}).
 Recipients other than the issuer MUST ignore any `isig` parameter.
 
 ## COSE {#sec-cose}
 
-Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE {{RFC9052}} protected or unprotected header. The value and type of this parameter is implementation-defined. The implementation MAY use a `COSE_Mac0` {{RFC9052}} over the payload of the enclosing COSE structure using a symmetric algorithm (e.g. `HMAC 256/256` {{RFC9053}}), but is not required to do so.
+Issuers MAY include the `isig` parameter (label `TBD`) inside the COSE {{RFC9052}} protected or unprotected header. The value and type of this parameter iares implementation-defined. The issuer MAY use a `COSE_Mac0` {{RFC9052}} over the payload of the enclosing COSE structure using a symmetric algorithm (e.g, `HMAC 256/256` {{RFC9053}}), but is not required to do so.
 
-Issuers MUST NOT list the `isig` header parameter within the {{RFC9052}} `crit` header parmeter.
-Recipients other than the issuer MUST ignore any `isig` parameter.
+Issuers MUST NOT list the `isig` header parameter within the {{RFC9052}} `crit` header parameter.
 Recipients other than the issuer MUST ignore any `isig` parameter.
 
 # Security Considerations {#security}
-Implementations making use of symmetric algorithms for self-signature validation MUST ensure that those keys are adequately protected.
+Implementations making use of symmetric algorithms for self signature validation MUST ensure that those keys are adequately protected.
 
-Implementations MUST ensure that any fields they rely upon to make security decisions are covered by whichever implementation-defined validation mechanism they choose; in particular, the methods suggested by this specification do not offer protection of information contained within the unprotected _or_ protected headers of the JOSE or COSE object to which the self signature has been added.
+Implementations MUST ensure that any fields they rely upon to make security decisions are covered by whichever implementation-defined validation mechanism they choose; in particular, the methods suggested by this specification do not offer protection of information contained within the unprotected *or* protected headers of the JOSE or COSE object to which the self signature has been added.
 
 Implementors might find the general security considerations of {{RFC7515}}, {{RFC7516}} and {{RFC9052}} to be informative.
 
 # IANA Considerations {#iana}
+
+RFC Editor: please replace {{&SELF}} throughout this document with the RFC number assigned to this document, and remove this note.
 
 ## JSON Web Signature and Encryption Header Parameter
 
@@ -125,7 +129,7 @@ IANA is requested to add the following entry to the "JSON Web Signature and Encr
 IANA is requested to allocate the COSE header parameter defined in {{tbl-new-cose-hdrs}} in the "COSE Header Parameters" registry {{!IANA.cose_header-parameters}}.
 
 | Name | Label | Value Type | Value Registry | Description | Reference |
-| `isig` | TBD | any | - | Issuer Self Signature | {{&SELF}}, {{sec-cose}} |
+| `isig` | TBD by IANA | any | - | Issuer Self Signature | {{&SELF}}, {{sec-cose}} |
 {: #tbl-new-cose-hdrs align="left" title="New COSE Header Parameter"}
 
 
