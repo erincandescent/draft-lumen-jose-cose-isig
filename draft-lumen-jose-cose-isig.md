@@ -82,7 +82,7 @@ This document registers JOSE and COSE header parameters to permit an issuer to p
 
 {::boilerplate bcp14-tagged}
 
-Throughout this specification, term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} protected object, in line with usage in JWT {{RFC7519}} and CWT {{8392}}.
+Throughout this specification, term issuer is used to refer to the party producing a JWS {{RFC7515}}, JWE {{RFC7516}} or COSE {{RFC9052}} protected object, in line with usage in JWT {{RFC7519}} and CWT {{RFC8392}}.
 The term recipient is used to refer to any other party.
 
 # Header Parameters
