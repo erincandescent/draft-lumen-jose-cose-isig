@@ -1,0 +1,249 @@
+
+
+
+
+Javascript Object Signing and Encryption                     E. Shepherd
+Internet-Draft                                               Independent
+Intended status: Informational                           3 December 2026
+Expires: 6 June 2027
+
+
+                Issuer Self Signatures for JOSE and COSE
+                     draft-lumen-jose-cose-isig-01
+
+Abstract
+
+   This document registers JOSE and COSE header parameters that may be
+   used by the producer of a JOSE or COSE signed, MACed or encrypted
+   message (typically but not exclusively a JWT or CWT) to facilitate
+   validation of said tokens by the producer, independently of any
+   method used for validation by any intended recipient(s).
+
+About This Document
+
+   This note is to be removed before publishing as an RFC.
+
+   The latest revision of this draft can be found at
+   https://erincandescent.github.io/raft-lumen-jose-cose-isig/raft-
+   lumen-jose-cose-isig.html.  Status information for this document may
+   be found at https://datatracker.ietf.org/doc/draft-lumen-jose-cose-
+   isig/.
+
+   Discussion of this document takes place on the Javascript Object
+   Signing and Encryption Working Group mailing list
+   (mailto:jose@ietf.org), which is archived at
+   https://mailarchive.ietf.org/arch/browse/jose/.  Subscribe at
+   https://www.ietf.org/mailman/listinfo/jose/.
+
+   Source for this draft and an issue tracker can be found at
+   https://github.com/erincandescent/draft-lumen-jose-cose-isig.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 6 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.
+
+Table of Contents
+
+   1.  Introduction
+   2.  Conventions and Definitions
+   3.  Header Parameters
+     3.1.  JOSE
+     3.2.  COSE
+   4.  Security Considerations
+   5.  IANA Considerations
+     5.1.  JSON Web Signature and Encryption Header Parameters
+       5.1.1.  isig
+     5.2.  COSE Header Parameters
+   6.  References
+     6.1.  Normative References
+     6.2.  Informative References
+   Author's Address
+
+1.  Introduction
+
+   Signed messages are typically created with a specific audience in
+   mind.  For example, [OpenID.Core] ID Tokens are issued for
+   consumption by the requesting client.  Quite often, there is an
+   implicit associated secondary audience: the issuer themselves.  For
+   example, [RFC8693] provides a mechanism by which a client could
+   exchange an ID token for some other type of token (such as an access
+   token for a specific resource).
+
+   The method used for protecting the token between the issuer and
+   client may not always be sufficient for the issuer.  [OpenID.Core]
+   allows clients to request that tokens be protected with a pre-shared
+   symmetric key, or returned as an unsigned JWT from the token
+   endpoint.  In both of these cases, validation of the token's
+   enclosing JWS does not provide the issuer with any assurance of the
+   token's validity.
+
+   Even when asymmetric cryptography is used, the issuer may still wish
+   to validate tokens by means other than the JWS or CWS signature.  For
+   example, an issuer may issue ECDSA or RSA signed tokens for use by
+   legacy clients, but not wish to accept such tokens itself.
+
+   This document registers JOSE and COSE header fields to permit an
+   issuer to perform self validation in an implementation-defined
+   manner.
+
+2.  Conventions and Definitions
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+3.  Header Parameters
+
+3.1.  JOSE
+
+   Issuers MAY include isig parameter inside the JOSE protected or
+   unprotected header.  The value and type of this parameter is
+   implementation defined.  The implementation MAY use a detached JWS in
+   compact serialization, signed over the body of the enclosing JWS or
+   JWE envelope using a symmetric algorithm (e.g. HS256), but is not
+   required to do so.
+
+   Recipients other than the issuer MUST ignore any isig parameter.
+
+3.2.  COSE
+
+   Issuers MAY include the isig parameter (label TBD) inside the COSE
+   protected or unprotected header.  The value and type of this
+   parameter is implementation defined.  The implementation MAY use a
+   COSE_Mac0 over the body of the enclosing COSE structure using a
+   symmetric algorithm (e.g. HMAC 256/256), but is not required to do
+   so.
+
+   Recipients other than the issuer MUST ignore any isig parameter.
+
+4.  Security Considerations
+
+   Issuers using this specification MUST ensure that the mechanism used
+   meets their security goals.  Implementations MUST NOT use weak
+   algorithms such as HMAC-SHA1.  Implementations MUST ensure that any
+   fields they rely upon to make security decisions are covered by
+   whichever implementation-defined validation mechanism they choose.
+   In particular, implementations using the methods suggested by this
+   specification MUST NOT rely on information from the JOSE & COSE
+   unprotected _and_ protected headers of the object to which the self
+   signature has been added, as these mechanisms do not validate those
+   fields.
+
+   Implementations may find the general security considerations of
+   [RFC7515], [RFC7516] and [RFC9052] to be informative.
+
+5.  IANA Considerations
+
+5.1.  JSON Web Signature and Encryption Header Parameters
+
+   The following entry is added to the IANA "JSON Web Signature and
+   Encryption Header Parameters" registry
+   [IANA.jose_web-signature-encryption-header-parameters]:
+
+5.1.1.  isig
+
+   *  Header Parameter Name: "isig"
+
+   *  Header Parameter Description: Implementation-defined issuer self
+      signature
+
+   *  Header Parameter Usage Location(s): JWE, JWS
+
+   *  Change Controller: IETF
+
+   *  Specification Document(s): Section 3.1 of RFCthis
+
+5.2.  COSE Header Parameters
+
+   IANA is requested to allocate the COSE header parameter defined in
+   Table 1 in the "COSE Header Parameters" registry
+   [IANA.cose_header-parameters].
+
+   +======+=======+============+==========+=============+=============+
+   | Name | Label | Value Type | Value    | Description | Reference   |
+   |      |       |            | Registry |             |             |
+   +======+=======+============+==========+=============+=============+
+   | isig | TBD   | any        | -        | Issuer Self | RFCthis,    |
+   |      |       |            |          | Signature   | Section 3.2 |
+   +------+-------+------------+----------+-------------+-------------+
+
+                   Table 1: New COSE Header Parameters
+
+6.  References
+
+6.1.  Normative References
+
+   [IANA.cose_header-parameters]
+              IANA, "COSE Header Parameters",
+              <https://www.iana.org/assignments/cose>.
+
+   [IANA.jose_web-signature-encryption-header-parameters]
+              IANA, "JSON Web Signature and Encryption Header
+              Parameters", <https://www.iana.org/assignments/jose>.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC7515]  Jones, M., Bradley, J., and N. Sakimura, "JSON Web
+              Signature (JWS)", RFC 7515, DOI 10.17487/RFC7515, May
+              2015, <https://www.rfc-editor.org/rfc/rfc7515>.
+
+   [RFC7516]  Jones, M. and J. Hildebrand, "JSON Web Encryption (JWE)",
+              RFC 7516, DOI 10.17487/RFC7516, May 2015,
+              <https://www.rfc-editor.org/rfc/rfc7516>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+   [RFC9052]  Schaad, J., "CBOR Object Signing and Encryption (COSE):
+              Structures and Process", STD 96, RFC 9052,
+              DOI 10.17487/RFC9052, August 2022,
+              <https://www.rfc-editor.org/rfc/rfc9052>.
+
+6.2.  Informative References
+
+   [OpenID.Core]
+              Sakimura, N., Bradley, J., Jones, M. B., Medeiros, B. de.,
+              and C. Mortimore, "OpenID Connect Core 1.0 incorporating
+              errata set 2", 15 December 2023,
+              <https://openid.net/specs/openid-connect-core-1_0.html>.
+
+   [RFC8693]  Jones, M., Nadalin, A., Campbell, B., Ed., Bradley, J.,
+              and C. Mortimore, "OAuth 2.0 Token Exchange", RFC 8693,
+              DOI 10.17487/RFC8693, January 2020,
+              <https://www.rfc-editor.org/rfc/rfc8693>.
+
+Author's Address
+
+   Erin Shepherd
+   Independent
+   Email: erin.shepherd@e43.eu
