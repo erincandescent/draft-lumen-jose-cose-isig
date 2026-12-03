@@ -7,7 +7,7 @@
 <title>Issuer Self Signatures for JOSE and COSE</title>
 <meta content="Erin Shepherd" name="author">
 <meta content="
-       This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said tokens by the issuer, independently of any method used for validation by any intended recipient(s). 
+       This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said messages by the issuer, independently of any method used for validation by any intended recipient(s). 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="COSE" name="keyword">
@@ -1080,7 +1080,7 @@ svg {
 <h1 id="title">Issuer Self Signatures for JOSE and COSE</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said tokens by the issuer, independently of any method used for validation by any intended recipient(s).<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document registers JOSE and COSE header parameters that may be used by the issuer of a JOSE or COSE signed, MACed or encrypted message (typically but not exclusively a JSON Web Token (JWT) or CBOR Web Token (CWT)) to facilitate validation of said messages by the issuer, independently of any method used for validation by any intended recipient(s).<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1204,13 +1204,13 @@ svg {
       </h2>
 <p id="section-1-1">Signed messages are typically created with a specific audience in mind. For example, <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> ID Tokens are JWTs <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> issued for consumption by the requesting client.
 Quite often, there is an implicit secondary audience: the issuer itself.
-Consider <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span>, which provides a mechanism by which a client can exchange an ID token for some other type of token (such as an access token for a specific resource).<a href="#section-1-1" class="pilcrow">¶</a></p>
+Consider <span>[<a href="#RFC8693" class="cite xref">RFC8693</a>]</span>, which provides a mechanism by which a client can exchange an ID Token for some other type of token (such as an access token for a specific resource).<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">The method used for protecting the token between the issuer and client may not always be sufficient for the issuer.
 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> allows clients to request that tokens be protected with a pre-shared symmetric key, or returned as an unsigned JWT from the token endpoint.
 In both of these cases, validation of the token's enclosing JWS does not provide the issuer with any assurance of the token's validity.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">Even when asymmetric cryptography is used, the issuer may still wish to validate tokens by means other than the JWS or COSE signature.
-For example, an issuer may issue ECDSA- or RSA-signed tokens for use by legacy clients, but not wish to accept such tokens itself.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">This document registers JOSE and COSE header parameters to permit an issuer to perform self-validation in an implementation-defined manner.<a href="#section-1-4" class="pilcrow">¶</a></p>
+For example, an issuer may issue ECDSA- or RSA-signed tokens for use by legacy clients, but not wish to accept such messages itself.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">This document registers JOSE and COSE header parameters to permit an issuer to perform self validation in an implementation-defined manner.<a href="#section-1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions-and-definitions">
@@ -1222,7 +1222,7 @@ For example, an issuer may issue ECDSA- or RSA-signed tokens for use by legacy c
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">Throughout this specification, term issuer is used to refer to the party producing a JWS <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>, JWE <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> or COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> protected object.
+<p id="section-2-2">Throughout this specification, term issuer is used to refer to the party producing a JWS <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>, JWE <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span> or COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> protected object, in line with usage in JWT <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> and CWT <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.
 The term recipient is used to refer to any other party.<a href="#section-2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1236,7 +1236,7 @@ The term recipient is used to refer to any other party.<a href="#section-2-2" cl
         <h3 id="name-jose">
 <a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-jose" class="section-name selfRef">JOSE</a>
         </h3>
-<p id="section-3.1-1">Issuers <span class="bcp14">MAY</span> include the <code>isig</code> parameter inside the JOSE protected or unprotected header (<span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span>). The value and type of this parameter are implementation-defined. The issuer <span class="bcp14">MAY</span> use a detached JWS in compact serialization, signed over the payload of the JWS or JWE envelope using a symmetric algorithm (e.g, <code>HS256</code> <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>), but is not required to do so.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.1-1">Issuers <span class="bcp14">MAY</span> include the <code>isig</code> parameter inside the JOSE protected or unprotected header (<span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span>). The value and type of this parameter are implementation-defined. The issuer <span class="bcp14">MAY</span> use a detached JWS in compact serialization, computed over the payload of the JWS or plaintext of the JWE envelope using a symmetric algorithm (e.g., <code>HS256</code> <span>[<a href="#RFC7518" class="cite xref">RFC7518</a>]</span>), but is not required to do so.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1-2">Issuers <span class="bcp14">MUST NOT</span> list the <code>isig</code> header parameter within the <code>crit</code> header parameter (<span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> <span>[<a href="#RFC7516" class="cite xref">RFC7516</a>]</span>).
 Recipients other than the issuer <span class="bcp14">MUST</span> ignore any <code>isig</code> parameter.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 </section>
@@ -1246,7 +1246,7 @@ Recipients other than the issuer <span class="bcp14">MUST</span> ignore any <cod
         <h3 id="name-cose">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-cose" class="section-name selfRef">COSE</a>
         </h3>
-<p id="section-3.2-1">Issuers <span class="bcp14">MAY</span> include the <code>isig</code> parameter (label <code>TBD</code>) inside the COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> protected or unprotected header. The value and type of this parameter iares implementation-defined. The issuer <span class="bcp14">MAY</span> use a <code>COSE_Mac0</code> <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> over the payload of the enclosing COSE structure using a symmetric algorithm (e.g, <code>HMAC 256/256</code> <span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>), but is not required to do so.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-1">Issuers <span class="bcp14">MAY</span> include the <code>isig</code> parameter (label <code>TBD</code>) inside the COSE protected or unprotected header (<span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span>). The value and type of this parameter are implementation-defined. The issuer <span class="bcp14">MAY</span> use a <code>COSE_Mac0</code> <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> over the payload of the enclosing COSE structure using a symmetric algorithm (e.g., <code>HMAC 256/256</code> <span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>), but is not required to do so.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.2-2">Issuers <span class="bcp14">MUST NOT</span> list the <code>isig</code> header parameter within the <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span> <code>crit</code> header parameter.
 Recipients other than the issuer <span class="bcp14">MUST</span> ignore any <code>isig</code> parameter.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 </section>
